@@ -1,6 +1,12 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import {
+  readHyroxStripeCheckoutLinks,
+  type HyroxStripeCheckoutLinks,
+} from "@/components/hyrox-team/hyroxStripeCheckout";
+import {
   BUILD_16WEEK_COMMITMENT_LINE,
+  BUILD_16WEEK_CTA_LABEL,
   BUILD_16WEEK_PRICE_DISPLAY,
   BUILD_16WEEK_SAVE_VS_MONTHLY,
   BUILD_16WEEK_VALUE_BADGE,
@@ -20,16 +26,44 @@ const CORE_BENEFITS = [
   "Baseline testing & benchmark tracking",
 ] as const;
 
-/**
- * These cards sit on public URLs, so they never carry a checkout link.
- * Accepted athletes get their Stripe link from their coach.
- */
-function PaymentLinkNote() {
+const btnPrimary =
+  "inline-flex min-h-[56px] w-full items-center justify-center rounded-full bg-[#f4d23c] px-6 text-center text-base font-black tracking-[-0.02em] text-[#050505] shadow-[0_8px_32px_rgba(244,210,60,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#f7da55] sm:min-h-[60px] sm:text-lg";
+
+const btnUnavailable =
+  "inline-flex min-h-[56px] w-full items-center justify-center rounded-full border border-zinc-700 bg-zinc-900 px-6 text-center text-base font-bold text-zinc-500 sm:min-h-[60px]";
+
+function PayCta({
+  href,
+  label,
+  envKey,
+}: {
+  href: string;
+  label: string;
+  envKey: string;
+}) {
+  const isDev = process.env.NODE_ENV === "development";
+
+  if (!href) {
+    return (
+      <div className="mt-auto pt-8">
+        <span className={btnUnavailable} role="button" aria-disabled>
+          Currently unavailable
+        </span>
+        {isDev ? (
+          <p className="m-0 mt-2 text-center text-[11px] leading-snug text-zinc-500">
+            Set{" "}
+            <code className="rounded bg-zinc-800 px-1 py-0.5 text-zinc-400">{envKey}</code> to enable checkout.
+          </p>
+        ) : null}
+      </div>
+    );
+  }
+
   return (
     <div className="mt-auto pt-8">
-      <p className="m-0 rounded-2xl border border-zinc-700 bg-zinc-900 px-6 py-4 text-center text-sm font-bold leading-snug text-zinc-300 sm:text-base">
-        Your coach sends your payment link to you directly
-      </p>
+      <Link href={href} target="_blank" rel="noopener noreferrer" className={btnPrimary}>
+        {label}
+      </Link>
     </div>
   );
 }
@@ -123,7 +157,13 @@ function InvestmentBullets({ items }: { items: readonly string[] }) {
   );
 }
 
-export function HyroxPaymentOptionCards({ className = "" }: { className?: string }) {
+type HyroxPaymentOptionCardsProps = {
+  links?: HyroxStripeCheckoutLinks;
+  className?: string;
+};
+
+export function HyroxPaymentOptionCards({ links: linksProp, className = "" }: HyroxPaymentOptionCardsProps) {
+  const links = linksProp ?? readHyroxStripeCheckoutLinks();
   const showMonthly = true;
   const showUpfront = true;
   const showSixteen = true;
@@ -144,7 +184,11 @@ export function HyroxPaymentOptionCards({ className = "" }: { className?: string
           <InvestmentBullets items={MONTHLY_COMMITMENT_INVESTMENT} />
           <CardDivider />
           <IncludedList items={CORE_BENEFITS} />
-          <PaymentLinkNote />
+          <PayCta
+            href={links.monthly}
+            label="Pay monthly — £150/month"
+            envKey="NEXT_PUBLIC_STRIPE_HYROX_MONTHLY_URL"
+          />
         </PremiumPricingCard>
       ) : null}
 
@@ -159,7 +203,11 @@ export function HyroxPaymentOptionCards({ className = "" }: { className?: string
           <p className="m-0 mt-1.5 text-sm text-zinc-400 sm:text-base">One payment · full 12-week Hyrox Team block</p>
           <CardDivider />
           <IncludedList items={CORE_BENEFITS} />
-          <PaymentLinkNote />
+          <PayCta
+            href={links.upfront}
+            label="Pay upfront — £399 · 12 weeks"
+            envKey="NEXT_PUBLIC_STRIPE_HYROX_UPFRONT_URL"
+          />
         </PremiumPricingCard>
       ) : null}
 
@@ -180,7 +228,11 @@ export function HyroxPaymentOptionCards({ className = "" }: { className?: string
           <IncludedList
             items={[...CORE_BENEFITS, "16-week base-to-race progression"]}
           />
-          <PaymentLinkNote />
+          <PayCta
+            href={links.sixteenWeek}
+            label={BUILD_16WEEK_CTA_LABEL}
+            envKey="NEXT_PUBLIC_STRIPE_HYROX_16_WEEK_URL"
+          />
         </PremiumPricingCard>
       ) : null}
     </div>

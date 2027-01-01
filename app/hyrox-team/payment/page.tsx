@@ -10,6 +10,7 @@ import {
 } from "@/components/hyrox-team/HyroxTeamUi";
 import { TimelineSteps } from "@/components/hyrox-team/TimelineSteps";
 import { HyroxPaymentOptionCards } from "@/components/hyrox-team/HyroxPaymentOptionCards";
+import { readHyroxStripeCheckoutLinks } from "@/components/hyrox-team/hyroxStripeCheckout";
 import {
   FOUNDING_PRICE_NOTE,
   HYROX_TEAM_EMAIL_LINKING_NOTE,
@@ -28,11 +29,13 @@ import {
   Zap,
 } from "lucide-react";
 
+/** Read Stripe links from runtime env (Vercel) rather than a stale static build. */
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Payment | Hybrid365 Hyrox Team",
   description:
     "Choose your Hyrox Team payment option — monthly, 12-week upfront, or 16-week build. Founding athlete rates for Team 001.",
-  robots: { index: false, follow: false },
 };
 
 const AFTER_PAYMENT = [
@@ -62,6 +65,9 @@ const INCLUDED = [
 ];
 
 export default function HyroxTeamPaymentPage() {
+  const checkoutLinks = readHyroxStripeCheckoutLinks();
+  const showDevMarker = process.env.NODE_ENV === "development";
+
   return (
     <HyroxPageShell maxWidth="max-w-[1100px]">
       <HyroxSection>
@@ -80,7 +86,12 @@ export default function HyroxTeamPaymentPage() {
         <p className="m-0 mt-4 text-sm leading-relaxed text-zinc-500">{FOUNDING_PRICE_NOTE}</p>
       </HyroxCard>
 
-      <HyroxPaymentOptionCards />
+      <HyroxPaymentOptionCards links={checkoutLinks} />
+      {showDevMarker ? (
+        <p className="mt-3 text-center text-xs font-semibold uppercase tracking-wide text-zinc-500">
+          Payment cards component rendered
+        </p>
+      ) : null}
 
       <HyroxSection clean className="!my-5">
         <HyroxCard className="border-[#f4d23c]/20 bg-zinc-950/80">
