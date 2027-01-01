@@ -3,10 +3,10 @@
 import { FREE_WEEK_ROUTES } from "@/app/lib/homepage/freeWeekRoutes";
 import { FOUNDER_TRANSFORM } from "@/app/lib/homepage/peopleWhoRefuseAverage";
 import type { PhoneScreenId } from "@/app/lib/homepage/phoneScreens";
-import { getWhopJoinUrl } from "@/app/lib/hybrid365PublicLinks";
+import { getTrackJoinHref, trackJoinLabel } from "@/app/lib/trackWaitlist";
 
 export function getHyroxTrackJoinUrl() {
-  return getWhopJoinUrl();
+  return getTrackJoinHref("hyrox");
 }
 
 export const HYROX_TRACK_FREE_WEEK_URL = FREE_WEEK_ROUTES.hyrox;
@@ -31,7 +31,7 @@ export const HYROX_TRACK_HERO = {
     "Detailed HYROX dashboard",
     "Cancel anytime",
   ],
-  primaryCta: "Join the HYROX Track",
+  primaryCta: trackJoinLabel("Join the HYROX Track"),
   secondaryCta: "See what's included",
   guaranteeCue: "Hybrid365 Performance Promise",
 } as const;
@@ -279,7 +279,7 @@ export const HYROX_TRACK_PRICING = {
   price: "£39.99",
   period: "/month",
   billing: ["Billed monthly", "Cancel anytime"],
-  primaryCta: "Join the HYROX Track",
+  primaryCta: trackJoinLabel("Join the HYROX Track"),
   secondaryCta: "Try my free HYROX week",
 } as const;
 
@@ -341,7 +341,7 @@ export const HYROX_TRACK_FAQ = {
 export const HYROX_TRACK_FINAL = {
   headline: ["Your next HYROX", "deserves a system."],
   body: "Join the HYROX Track. Build from your assessment. Train with structure, accountability and a clear path toward a faster race.",
-  primaryCta: "Join the HYROX Track",
+  primaryCta: trackJoinLabel("Join the HYROX Track"),
   secondaryCta: "Try my free HYROX week",
   close: "Refuse average.",
 } as const;

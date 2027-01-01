@@ -1,16 +1,16 @@
 /**
  * Hybrid Performance Track public sales page — copy only.
- * Checkout is the existing Community Whop membership (getWhopJoinUrl).
+ * Join buttons follow TRACK_SALES_OPEN: waitlist, or the Community Whop checkout.
  * Track selection happens after payment on /dashboard/assessment.
  */
 
 import type { PhoneScreenId } from "@/app/lib/homepage/phoneScreens";
-import { getWhopJoinUrl } from "@/app/lib/hybrid365PublicLinks";
+import { getTrackJoinHref, trackJoinLabel } from "@/app/lib/trackWaitlist";
 
 export const HYBRID_PERFORMANCE_1_1_HREF = "/hybrid-performance";
 
 export function getHybridPerformanceTrackJoinUrl() {
-  return getWhopJoinUrl();
+  return getTrackJoinHref("hybrid");
 }
 
 export const HYBRID_PERFORMANCE_TRACK_NAV = {
@@ -28,7 +28,7 @@ export const HYBRID_PERFORMANCE_TRACK_HERO = {
   headline: ["Train with purpose.", "Build complete fitness."],
   supporting:
     "Structured running, strength and hybrid training designed to help you get fitter, stronger and faster — without guessing what to do next.",
-  primaryCta: "Join Hybrid Performance",
+  primaryCta: trackJoinLabel("Join Hybrid Performance"),
   secondaryCta: "See how the Track works →",
   secondaryHref: "#how-it-works",
   price: "£39.99/month",
@@ -202,7 +202,7 @@ export const HYBRID_PERFORMANCE_TRACK_COMPARE = {
       "Community accountability",
       "A lower-cost coaching system",
     ],
-    cta: "Join Hybrid Performance",
+    cta: trackJoinLabel("Join Hybrid Performance"),
   },
   oneToOne: {
     title: "Hybrid Performance 1-1",
@@ -226,7 +226,7 @@ export const HYBRID_PERFORMANCE_TRACK_IDENTITY = {
 } as const;
 
 export const HYBRID_PERFORMANCE_TRACK_STICKY = {
-  primaryCta: "Join Hybrid Performance",
+  primaryCta: trackJoinLabel("Join Hybrid Performance"),
   supporting: "£39.99/month · Community membership",
   points: [
     { title: "Structured programming", body: "Generated from your assessment" },
@@ -239,6 +239,6 @@ export const HYBRID_PERFORMANCE_TRACK_FINAL = {
   headline: ["Stop guessing.", "Start progressing."],
   supporting:
     "Join Hybrid Performance Track and follow a system built to develop strength, speed and fitness together.",
-  primaryCta: "Join Hybrid Performance",
+  primaryCta: trackJoinLabel("Join Hybrid Performance"),
   motto: "Train with purpose.",
 } as const;

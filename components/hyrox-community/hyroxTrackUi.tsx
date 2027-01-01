@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { AttributedLink } from "@/components/start/AttributedLink";
 
 export function HyroxTrackSection({
   children,
@@ -62,7 +63,7 @@ export function HyroxTrackHeading({
   );
 }
 
-/** External purchase CTA (Whop). */
+/** Track join button: waitlist, or the external Whop checkout when sales are open. */
 export function HyroxTrackJoinCta({
   href,
   children,
@@ -75,10 +76,9 @@ export function HyroxTrackJoinCta({
   size?: "default" | "large";
 }) {
   return (
-    <a
+    <AttributedLink
       href={href}
-      target="_blank"
-      rel="noopener noreferrer"
+      {...(href.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
       className={cn(
         "inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#f4d23c] px-6 text-center text-sm font-black uppercase tracking-wide text-[#050505] transition hover:bg-[#e8c935]",
         size === "large" && "min-h-[56px] px-8 text-base",
@@ -86,7 +86,7 @@ export function HyroxTrackJoinCta({
       )}
     >
       {children}
-    </a>
+    </AttributedLink>
   );
 }
 
