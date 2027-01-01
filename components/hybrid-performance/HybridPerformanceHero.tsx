@@ -19,6 +19,7 @@ export function HybridPerformanceHero() {
           <p className="mt-3 max-w-[22.5rem] text-[13px] font-medium leading-snug text-white/52 sm:mt-3.5 sm:text-[14px]">
             {h.supporting}
           </p>
+          <p className="mt-3 max-w-[22.5rem] text-[15px] font-bold leading-snug text-white">{h.proof}</p>
           <div className="mt-5 flex flex-col items-start gap-2.5 sm:mt-6 sm:flex-row sm:items-center sm:gap-5">
             <AttributedLink
               href={h.primaryHref}

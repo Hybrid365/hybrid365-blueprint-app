@@ -2,6 +2,7 @@ import {
   HYBRID_PERFORMANCE_APPLY_HREF,
   HYBRID_PERFORMANCE_INCLUDED,
 } from "@/app/lib/hybrid-performance/hybridPerformanceStory";
+import { HybridPerformanceNextSteps } from "@/components/hybrid-performance/HybridPerformanceNextSteps";
 import {
   HomepageEyebrow,
   HomepageHeading,
@@ -47,7 +48,9 @@ export function HybridPerformanceIncluded() {
         ))}
       </ul>
 
-      <div className="mt-10">
+      <HybridPerformanceNextSteps className="mx-auto mt-10 max-w-3xl border-t border-white/10 pt-8 lg:mx-0" />
+
+      <div className="mt-8">
         <PrimaryCta href={HYBRID_PERFORMANCE_APPLY_HREF} className={homepageCtaClass}>
           Apply for 1-1 coaching
         </PrimaryCta>

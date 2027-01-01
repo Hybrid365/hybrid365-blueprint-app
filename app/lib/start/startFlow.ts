@@ -118,7 +118,7 @@ export function parseStartAnswers(raw: string | null): StartAnswers {
 
 /** Where a visitor opened "Inside the app" from. Kept in the link so leads can be counted. */
 export const INSIDE_APP_PATH = "/inside-the-app";
-export const INSIDE_APP_ENTRIES = ["home", "start"] as const;
+export const INSIDE_APP_ENTRIES = ["home", "start", "hybrid-1-1"] as const;
 export type InsideAppEntry = (typeof INSIDE_APP_ENTRIES)[number];
 
 export function insideAppHref(entry: InsideAppEntry) {
