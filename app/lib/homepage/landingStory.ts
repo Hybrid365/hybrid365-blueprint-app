@@ -3,6 +3,7 @@
  * Conversion hrefs stay on existing /start and free-week routes.
  */
 
+import { insideAppHref } from "@/app/lib/start/startFlow";
 import { ATHLETE_PROFILES } from "@/app/lib/homepage/peopleWhoRefuseAverage";
 import {
   COACHING_START_URL,
@@ -20,10 +21,10 @@ export const LANDING_HERO = {
   credibility: "56:20 HYROX Pro · 16:00 5K · Coach & Athlete",
   primaryCta: "I'm Ready to Start",
   primaryHref: COACHING_START_URL,
-  secondaryCta: "Build My Free Week",
-  secondaryHref: FREE_WEEK_HYROX_URL,
-  seeHowItWorks: "See how it works",
-  seeHowItWorksHref: "#system",
+  secondaryCta: "Explore the app",
+  secondaryHref: insideAppHref("home"),
+  freeWeekCta: "Build my free week",
+  freeWeekHref: FREE_WEEK_HYROX_URL,
   mediaAlt: "Kieran Higgs — Hybrid365 founder and coach",
 } as const;
 

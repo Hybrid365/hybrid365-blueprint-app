@@ -1,9 +1,13 @@
 import Image from "next/image";
 import { FOUNDER_TRANSFORM } from "@/app/lib/homepage/peopleWhoRefuseAverage";
 import { LANDING_HERO } from "@/app/lib/homepage/landingStory";
+import { APP_SCREENS } from "@/app/lib/homepage/appScreens";
+import { AttributedLink } from "@/components/start/AttributedLink";
+import { AppScreenImage } from "@/components/start/startUi";
 import {
   HomepageEyebrow,
   HomepageHeading,
+  HomepageTextLink,
   PrimaryCta,
   SecondaryCta,
   HomepageCtaRow,
@@ -39,15 +43,12 @@ export function HomepageHero() {
               </SecondaryCta>
             </HomepageCtaRow>
 
-            <a
-              href={LANDING_HERO.seeHowItWorksHref}
-              className="mt-5 inline-flex min-h-[44px] items-center justify-center text-[11px] font-bold uppercase tracking-[0.16em] text-white/35 transition hover:text-white/60"
-            >
-              {LANDING_HERO.seeHowItWorks} ↓
-            </a>
+            <HomepageTextLink href={LANDING_HERO.freeWeekHref} className="mt-3">
+              {LANDING_HERO.freeWeekCta}
+            </HomepageTextLink>
           </div>
 
-          <div className="lg:justify-self-end">
+          <div className="w-full lg:justify-self-end">
             {/* Future founder video drops into this well — same crop, no layout change. */}
             <div
               data-hero-media="founder"
@@ -62,6 +63,16 @@ export function HomepageHero() {
                 sizes="(max-width: 1024px) 90vw, 440px"
               />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 to-transparent" />
+              <AttributedLink
+                href={LANDING_HERO.secondaryHref}
+                className="absolute -bottom-20 right-4 w-[38%] transition duration-300 hover:-translate-y-2"
+              >
+                <AppScreenImage
+                  screen={APP_SCREENS.coachedToday}
+                  sizes="170px"
+                  className="w-full drop-shadow-[0_12px_28px_rgba(0,0,0,0.7)]"
+                />
+              </AttributedLink>
             </div>
           </div>
         </div>
