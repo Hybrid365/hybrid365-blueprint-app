@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { START_GOAL_COPY, START_LOGIN_HREF } from "@/app/lib/start/startCopy";
+import { START_HEADER_COPY, START_LOGIN_HREF } from "@/app/lib/start/startCopy";
 import { AttributedLink } from "./AttributedLink";
 
 export function StartShell({
@@ -25,12 +25,11 @@ export function StartShell({
           </Link>
           {showLogin ? (
             <p className="text-[10px] font-medium tracking-wide text-white/38 sm:text-[11px]">
-              {START_GOAL_COPY.loginPrompt}{" "}
               <AttributedLink
                 href={START_LOGIN_HREF}
                 className="font-bold uppercase tracking-[0.12em] text-white/62 transition hover:text-white"
               >
-                {START_GOAL_COPY.loginCta}
+                {START_HEADER_COPY.loginCta}
               </AttributedLink>
             </p>
           ) : backHref && backLabel ? (
