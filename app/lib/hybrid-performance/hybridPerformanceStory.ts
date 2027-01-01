@@ -3,7 +3,8 @@
  * Apply reuses /api/hybrid-1-1/applications (hybrid_1_1_applications).
  */
 
-import type { PhoneScreenId } from "@/app/lib/homepage/phoneScreens";
+import { APP_SCREENS } from "@/app/lib/homepage/appScreens";
+import { insideAppHref } from "@/app/lib/start/startFlow";
 
 export const HYBRID_PERFORMANCE_APPLY_HREF = "/hybrid-performance/apply";
 
@@ -20,6 +21,7 @@ export const HYBRID_PERFORMANCE_NAV = {
 export const HYBRID_PERFORMANCE_HERO = {
   headline: ["Look strong.", "Run fast.", "Perform."],
   supporting: "1-1 hybrid performance coaching for people who refuse average.",
+  proof: "Coached by Kieran Higgs. 56:20 HYROX Pro Solo. 16:00 5K.",
   primaryCta: "Apply for 1-1 coaching",
   primaryHref: HYBRID_PERFORMANCE_APPLY_HREF,
   secondaryCta: "See what you're capable of →",
@@ -143,11 +145,10 @@ export const HYBRID_PERFORMANCE_FOUNDER = {
   headline: "From 100kg to 86kg.",
   supporting: "But the biggest change wasn't the weight.",
   note: "The goal stopped being losing weight. It became seeing what I was capable of.",
-  fromWeight: "~100KG",
-  toWeight: "86KG",
-  fiveK: "16:00",
-  hyrox: "56:20",
-  hyroxEvent: "HYROX Pro Solo",
+  results: [
+    { label: "HYROX Pro Solo", from: "1:08:37", to: "56:20" },
+    { label: "5K", from: "25:00", to: "16:00" },
+  ],
   photos: [
     {
       src: "/images/homepage/founder/kieran-starting-point.png",
@@ -208,50 +209,40 @@ export const HYBRID_PERFORMANCE_SYSTEM = {
   ],
 } as const;
 
-export type HybridPerformancePlatformSlide = {
-  id: string;
-  eyebrow: string;
-  title: string;
-  caption: string;
-  points: string[];
-  screenId: PhoneScreenId;
-};
-
+/** Live screens and features only. Programmes are published to the app by the coach. */
 export const HYBRID_PERFORMANCE_PLATFORM = {
-  eyebrow: "The Hybrid365 platform",
-  headline: "The infrastructure behind the coaching.",
-  slides: [
+  eyebrow: "The Hybrid365 app",
+  headline: "Your coaching, in the app.",
+  body: "The app is included. Your coach builds your programme, adjusts it and publishes it straight to your phone.",
+  cta: "Explore the app",
+  ctaHref: insideAppHref("hybrid-1-1"),
+  features: [
     {
-      id: "week",
-      eyebrow: "Your week",
-      title: "Know the structure.",
-      caption: "A clear week of training — sessions, purpose and recovery — built around your life.",
-      points: ["Weekly structure", "Session purpose", "Built around your days"],
-      screenId: "programme" as const,
+      title: "Know exactly what to do",
+      body: "Today's session, with the targets to hit and the reason you're doing it. Log it when you're done.",
+      screen: APP_SCREENS.coachedToday,
     },
     {
-      id: "session",
-      eyebrow: "Your session",
-      title: "Know exactly what to do.",
-      caption: "Pace, load and intensity prescribed for the session in front of you — not a vague workout.",
-      points: ["Purpose", "Pace / watts / load", "Intensity"],
-      screenId: "threshold-run" as const,
+      title: "Check in every week",
+      body: "Rate your sleep, energy, stress, soreness and recovery. Your coach reads it before planning your next week.",
+      screen: APP_SCREENS.coachedCheckIn,
     },
-    {
-      id: "progress",
-      eyebrow: "Your progress",
-      title: "See the work paying off.",
-      caption: "Check-ins, benchmarks and tracking so the plan can change as you do.",
-      points: ["Weekly check-ins", "Benchmarks", "Coach review"],
-      screenId: "weekly-check-in" as const,
-    },
-  ] satisfies HybridPerformancePlatformSlide[],
+  ],
+} as const;
+
+export const HYBRID_PERFORMANCE_NEXT = {
+  headline: "What happens next",
+  steps: [
+    "Answer eight short questions.",
+    "You get a reply within 24 hours, by email or Instagram.",
+    "If it's a good fit, we agree a start date. You only pay once you're accepted.",
+  ],
 } as const;
 
 /**
  * Checklist aligned to the existing Hybrid 1-1 operational offer
  * (one-to-one-coaching inclusions + application / assessment flow).
- * Nutrition is library + coaching guidance — not a custom meal-plan service.
+ * Nutrition is coaching guidance, not a custom meal-plan service.
  */
 export const HYBRID_PERFORMANCE_INCLUDED = {
   eyebrow: "What's included",
@@ -268,8 +259,8 @@ export const HYBRID_PERFORMANCE_INCLUDED = {
     "Weekly programme adjustments",
     "Direct coach contact",
     "Weekly check-ins",
-    "Performance tracking in the Hybrid365 athlete app",
-    "Nutrition support (library, recipes and coaching guidance)",
+    "The Hybrid365 app, with your programme and session logging",
+    "Nutrition support",
     "Training blocks built around your goals",
   ],
 } as const;
@@ -301,9 +292,13 @@ export const HYBRID_PERFORMANCE_FINAL = {
 } as const;
 
 export const HYBRID_PERFORMANCE_APPLY_PAGE = {
-  eyebrow: "Hybrid365 Hybrid Performance · 1-1 application",
-  headline: ["Apply for", "Hybrid Performance 1-1."],
-  body: "Application-based 1-1 coaching for athletes who want strength, muscle, speed and fitness in one system. Take your time — every application is reviewed manually.",
-  backLabel: "← Back to Hybrid Performance",
+  eyebrow: "Hybrid Performance 1-1",
+  headline: ["Apply for", "1-1 coaching."],
+  body: "Eight short questions. Every application is read by hand, and you'll get a reply within 24 hours.",
+  backLabel: "Back to 1-1 coaching",
   backHref: "/hybrid-performance",
+  sent: {
+    body: "You'll get a reply within 24 hours, by email or Instagram. Check your junk folder and message requests so you don't miss it.",
+    cta: "Back to 1-1 coaching",
+  },
 } as const;

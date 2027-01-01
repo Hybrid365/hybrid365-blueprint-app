@@ -97,6 +97,18 @@ export function HybridPerformanceFounder() {
           ))}
         </div>
 
+        <dl className="mt-5 grid grid-cols-2 gap-2">
+          {copy.results.map((result) => (
+            <div key={result.label} className="rounded-md border border-white/[0.1] bg-[#0a0a0a] px-3 py-4 sm:px-5">
+              <dt className="text-xs font-bold uppercase tracking-[0.1em] text-[#f4d23c]">{result.label}</dt>
+              <dd className="mt-1.5 font-black leading-none tracking-[-0.045em] text-white">
+                <span className="block text-base text-white/60">{result.from} to</span>
+                <span className="mt-1 block text-[clamp(2.1rem,10vw,3.5rem)] tabular-nums">{result.to}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+
         <p className="mt-4 max-w-2xl text-[13px] leading-relaxed text-white/40">{copy.note}</p>
       </div>
     </section>
