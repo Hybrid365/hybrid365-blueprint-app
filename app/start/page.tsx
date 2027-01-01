@@ -11,7 +11,8 @@ export const metadata: Metadata = {
 export default function StartPage() {
   return (
     <StartShell showLogin>
-      <StartExperience />
+      {/* Preview builds have no live database, so they walk through without sending. */}
+      <StartExperience isPreview={process.env.VERCEL_ENV === "preview"} />
     </StartShell>
   );
 }

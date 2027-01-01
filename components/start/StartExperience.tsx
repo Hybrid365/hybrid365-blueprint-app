@@ -88,7 +88,7 @@ function StartSteps({ screen }: { screen: StartScreen }) {
   );
 }
 
-export function StartExperience() {
+export function StartExperience({ isPreview = false }: { isPreview?: boolean }) {
   const answers = useSyncExternalStore(subscribe, getAnswers, () => START_EMPTY);
   const { screen, goal, talk } = answers;
   const view = `${screen}-${talk}`;
@@ -140,6 +140,7 @@ export function StartExperience() {
       ) : screen === "details" ? (
         <StartDetailsStep
           answers={answers}
+          isPreview={isPreview}
           onSaved={(name) => go({ name, saved: true, talk: false, screen: "result" })}
         />
       ) : (

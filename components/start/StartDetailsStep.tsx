@@ -42,9 +42,11 @@ function DetailsField({
 
 export function StartDetailsStep({
   answers,
+  isPreview,
   onSaved,
 }: {
   answers: StartAnswers;
+  isPreview: boolean;
   onSaved: (name: string) => void;
 }) {
   const goal = answers.goal ?? "hybrid";
@@ -61,6 +63,11 @@ export function StartDetailsStep({
 
     const form = new FormData(event.currentTarget);
     const firstName = String(form.get("first_name") ?? "").trim();
+    if (isPreview) {
+      onSaved(firstName.slice(0, 30));
+      return;
+    }
+
     const result = await submitCoachingEnquiry({
       ...buildStartLead(answers),
       first_name: firstName,
@@ -127,7 +134,7 @@ export function StartDetailsStep({
             {submitting ? "One moment…" : "Show my recommendation"}
           </button>
           <p className={cn("text-center text-[13px] leading-[1.45]", startMuted)}>
-            Nothing to pay. No spam.
+            {isPreview ? "Preview only. Nothing is sent or saved." : "Nothing to pay. No spam."}
           </p>
         </form>
       </StartSplit>
