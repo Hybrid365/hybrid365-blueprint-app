@@ -44,12 +44,15 @@ export function HyroxTrackSub60() {
         <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/10 sm:aspect-[5/4] lg:aspect-[4/5]">
           <Image
             src="/images/hyrox-team/Hyrox-Result.jpg"
-            alt="HYROX race finish — Hybrid365 founder progression"
+            alt="Kieran Higgs at HYROX Cardiff, screen showing 59:14"
             fill
             className="object-cover object-center"
             sizes="(max-width: 1024px) 100vw, 40vw"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+          <p className="absolute inset-x-0 bottom-0 p-4 text-[11px] font-bold uppercase tracking-[0.12em] text-white/80">
+            Pictured: first sub-60, 59:14 in Cardiff
+          </p>
         </div>
       </div>
     </HyroxTrackSection>

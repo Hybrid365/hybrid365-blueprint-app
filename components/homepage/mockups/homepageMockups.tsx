@@ -166,7 +166,7 @@ export function HomepageBenchmarkMockup({ size = "md", className }: MockProps) {
           <h3 className="mt-1 text-sm font-bold text-white">Performance markers</h3>
           <div className="mt-3 space-y-1.5">
             {[
-              { label: "HYROX Pro Solo", value: "59:14", delta: "-9:23" },
+              { label: "HYROX Pro Solo", value: "56:20", delta: "-12:17" },
               { label: "5K", value: "16:00", delta: "-42s" },
               { label: "Trap bar", value: "180kg", delta: "+15kg" },
             ].map((item) => (

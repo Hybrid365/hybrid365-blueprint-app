@@ -52,7 +52,7 @@ export const HYROX_TRACK_ATHLETES: HyroxAthleteCard[] = [
     name: FOUNDER_TRANSFORM.name,
     photoSrc: FOUNDER_TRANSFORM.currentPhoto.src,
     photoAlt: FOUNDER_TRANSFORM.currentPhoto.alt,
-    hyroxPb: "59:14 Pro",
+    hyroxPb: "56:20 Pro",
     fiveK: "16:00",
     focus: "Engine + Race Execution",
   },
@@ -96,8 +96,8 @@ export const HYROX_TRACK_SUB60 = {
   headline: ["The system behind", "sub-60."],
   metrics: [
     { value: "1:08:37", label: "Starting Pro Solo", accent: false },
-    { value: "59:14", label: "Current Pro Solo", accent: true },
-    { value: "9:23", label: "Improvement", accent: false },
+    { value: "56:20", label: "Current Pro Solo", accent: true },
+    { value: "12:17", label: "Improvement", accent: false },
     { value: "16:00", label: "5K PB", accent: false },
   ],
   body: [
@@ -251,15 +251,14 @@ export const HYROX_TRACK_DEVELOPS = {
 } as const;
 
 /**
- * Formal money-back guarantee terms are not approved yet.
- * Ship Performance Promise only — no money-back claim.
+ * Performance Promise only. Do not mention a money-back guarantee, even as
+ * "coming soon", until the terms exist.
  */
 export const HYROX_TRACK_PROMISE = {
   id: "promise",
   eyebrow: "The Hybrid365 standard",
   headline: "The Hybrid365 Performance Promise",
   body: "Follow the agreed programme, complete your check-ins and meet the adherence standard. If progress stalls, we review the data, adjust the plan and keep working until the next benchmark moves.",
-  note: "A formal HYROX PB money-back guarantee will be published here once full eligibility terms are approved.",
 } as const;
 
 export const HYROX_TRACK_PRICING = {
@@ -329,12 +328,6 @@ export const HYROX_TRACK_FAQ = {
       question: "What happens at team training days?",
       answer:
         "Selected Hybrid365 team training days may include HYROX group work, running, station workshops and testing — announced inside the community.",
-    },
-    {
-      id: "guarantee",
-      question: "How does the HYROX PB guarantee work?",
-      answer:
-        "We currently operate under the Hybrid365 Performance Promise: adhere, check in, and we keep adapting until the next benchmark moves. Formal money-back guarantee terms will be published when approved.",
     },
     {
       id: "after-join",

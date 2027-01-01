@@ -230,7 +230,7 @@ export const START_PROOF_STRIP = [
   {
     id: "founder",
     name: "Kieran",
-    metric: "HYROX Pro 59:14",
+    metric: "HYROX Pro 56:20",
     photoSrc: "/images/community/Main Hero photo of me.jpg",
     photoAlt: "Kieran Higgs — Hybrid365 founder",
     photoClassName: "object-cover object-[center_12%]",

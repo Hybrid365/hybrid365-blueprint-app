@@ -20,10 +20,10 @@ const PROOF_CARDS = [
     sub: "Strength that supports performance",
   },
   {
-    stat: "1:08 → 59:14",
+    stat: "1:08 → 56:20",
     label: "HYROX proof",
     image: "/images/hyrox-team/Hyrox-Result.jpg",
-    sub: "Hybrid performance progression",
+    sub: "Pictured: 59:14 in Cardiff",
   },
 ];
 
