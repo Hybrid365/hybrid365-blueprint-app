@@ -22,7 +22,7 @@ export const FOUNDER_TRANSFORM = {
   },
   progressions: [
     { from: "25:00", to: "16:00", label: "5K progression" },
-    { from: "1:08:37", to: "59:14", label: "Pro HYROX progression" },
+    { from: "1:08:37", to: "56:20", label: "Pro HYROX progression" },
   ],
   copy: [
     "From overweight and lacking direction to stronger, fitter and leaner than ever before.",

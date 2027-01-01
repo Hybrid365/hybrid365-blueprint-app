@@ -13,9 +13,9 @@ export const BRAND_TAGLINE =
   "Run fast. Lift heavy. Look athletic. Perform better." as const;
 
 export const HERO_STATS = [
-  { value: "59:14", label: "Pro HYROX" },
+  { value: "56:20", label: "Pro HYROX" },
   { value: "16:00", label: "5K" },
-  { value: "9:23", label: "HYROX improvement" },
+  { value: "12:17", label: "HYROX improvement" },
   { value: "7+", label: "Athletes coached" },
 ] as const;
 
@@ -28,13 +28,13 @@ export const HERO_PROOF_COPY =
 /** Primary proof band — immediately below hero */
 export const PRIMARY_PROOF_METRICS = [
   { value: "1:08:37", label: "Start" },
-  { value: "59:14", label: "Pro HYROX", accent: true },
-  { value: "9:23", label: "Improvement" },
+  { value: "56:20", label: "Pro HYROX", accent: true },
+  { value: "12:17", label: "Improvement" },
   { value: "16:00", label: "5K PB" },
 ] as const;
 
 export const PRIMARY_PROOF_BODY =
-  "From 1:08:37 to 59:14 Pro Solo HYROX. Threshold progression, run volume, body composition and benchmarks—not guesswork." as const;
+  "From 1:08:37 to 56:20 Pro Solo HYROX. Threshold progression, run volume, body composition and benchmarks—not guesswork." as const;
 
 export const IDENTITY_HEADLINE = {
   line1: "You already work hard.",
@@ -110,17 +110,17 @@ export const FINAL_CTA_BODY =
 /** Founder proof progression — single source, no hero duplication */
 export const FOUNDER_PROOF_PROGRESSION = [
   { value: "1:08:37", label: "Start" },
-  { value: "59:14", label: "Pro HYROX", accent: true },
-  { value: "9:23", label: "Improvement" },
+  { value: "56:20", label: "Pro HYROX", accent: true },
+  { value: "12:17", label: "Improvement" },
 ] as const;
 
 export const FOUNDER_PROOF_SECONDARY = { value: "16:00", label: "5K PB" } as const;
 
 export const PROOF_MARQUEE_ITEMS = [
   { value: "Refuse", label: "Average" },
-  { value: "59:14", label: "Pro HYROX" },
+  { value: "56:20", label: "Pro HYROX" },
   { value: "16:00", label: "5K PB" },
-  { value: "9:23", label: "HYROX improvement" },
+  { value: "12:17", label: "HYROX improvement" },
   { value: "Structure", label: "Not guesswork" },
   { value: "Hybrid365", label: "Team standard" },
 ] as const;

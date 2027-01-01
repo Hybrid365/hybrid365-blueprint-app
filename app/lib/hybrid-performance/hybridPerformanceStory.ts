@@ -146,7 +146,7 @@ export const HYBRID_PERFORMANCE_FOUNDER = {
   fromWeight: "~100KG",
   toWeight: "86KG",
   fiveK: "16:00",
-  hyrox: "59:14",
+  hyrox: "56:20",
   hyroxEvent: "HYROX Pro Solo",
   photos: [
     {
@@ -169,8 +169,8 @@ export const HYBRID_PERFORMANCE_FOUNDER = {
     },
     {
       src: "/images/hyrox-team/Hyrox-Result.jpg",
-      alt: "Kieran Higgs — 59:14 Pro Solo HYROX",
-      lines: ["HYROX PRO SOLO", "59:14"],
+      alt: "Kieran Higgs at HYROX Cardiff — 59:14 Pro Solo",
+      lines: ["HYROX CARDIFF", "59:14"],
       imageClassName: "object-cover object-top",
     },
   ],

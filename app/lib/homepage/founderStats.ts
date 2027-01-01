@@ -1,15 +1,15 @@
 /** Founder credibility — update values when new benchmarks are logged. */
 
 export const FOUNDER_STATS = [
-  { value: "59:14", label: "Pro HYROX" },
+  { value: "56:20", label: "Pro HYROX" },
   { value: "16:00", label: "5K" },
-  { value: "9:23", label: "HYROX improvement" },
+  { value: "12:17", label: "HYROX improvement" },
   { value: "7+", label: "Athletes coached" },
 ] as const;
 
 export const FOUNDER_TRANSFORMATION = {
   from: "1:08:37",
-  to: "59:14",
+  to: "56:20",
   label: "Pro Solo",
 } as const;
 

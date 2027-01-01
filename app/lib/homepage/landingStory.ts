@@ -17,7 +17,7 @@ export const LANDING_HERO = {
   headline: "Build elite hybrid performance.",
   supporting:
     "Run faster. Build strength. Get leaner. Develop the fitness and mindset to perform at your highest level.",
-  credibility: "59:14 HYROX Pro · 16:00 5K · Coach & Athlete",
+  credibility: "56:20 HYROX Pro · 16:00 5K · Coach & Athlete",
   primaryCta: "I'm Ready to Start",
   primaryHref: COACHING_START_URL,
   secondaryCta: "Build My Free Week",
@@ -140,13 +140,13 @@ export const LANDING_FOUNDER = {
   fromWeight: "~100KG",
   toWeight: "86KG",
   from: "1:08:37",
-  to: "59:14",
+  to: "56:20",
   event: "Pro Solo HYROX",
   fiveK: "16:00",
   fiveKLabel: "5K",
   intro: "I wanted more than to look better. I wanted to become someone capable of more.",
   body: [
-    "Overweight, unhappy with how I looked and lacking direction — then lean muscle, a 16:00 5K and 59:14 Pro Solo HYROX.",
+    "Overweight, unhappy with how I looked and lacking direction — then lean muscle, a 16:00 5K and 56:20 Pro Solo HYROX.",
     "The work built a different body. It also built a different standard: more disciplined, more capable, harder to break.",
   ],
   photos: [
@@ -170,8 +170,8 @@ export const LANDING_FOUNDER = {
     },
     {
       src: "/images/hyrox-team/Hyrox-Result.jpg",
-      alt: "Kieran Higgs — 59:14 Pro Solo HYROX",
-      label: "59:14",
+      alt: "Kieran Higgs at HYROX Cardiff — 59:14 Pro Solo",
+      label: "Cardiff · 59:14",
       imageClassName: "object-cover object-top",
     },
   ],

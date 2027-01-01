@@ -29,7 +29,7 @@ export const ATHLETE_PROOF_CARDS: ProofCard[] = [
     photoSrc: FOUNDER_TRANSFORM.currentPhoto.src,
     photoAlt: FOUNDER_TRANSFORM.currentPhoto.alt,
     trackHint: "HYROX · Founder",
-    result: "25-min 5K → 16:00 · 59:14 Pro HYROX",
+    result: "25-min 5K → 16:00 · 56:20 Pro HYROX",
     context: FOUNDER_TRANSFORM.copy[0],
   },
   ...ATHLETE_PROFILES.map((athlete) => ({

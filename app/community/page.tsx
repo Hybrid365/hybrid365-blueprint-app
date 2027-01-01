@@ -1,6 +1,8 @@
 import Image from "next/image"
 import type { Metadata } from "next"
 import { getWhopJoinUrl } from "@/app/lib/hybrid365PublicLinks"
+import { getPhoneScreen } from "@/app/lib/homepage/phoneScreens"
+import { HomepagePhoneVisual } from "@/components/homepage/HomepagePhoneVisual"
 
 export const metadata: Metadata = {
   title: "Hybrid365 Community | Full 16-Week Membership",
@@ -30,20 +32,6 @@ function PlayIcon() {
       viewBox="0 0 24 24"
     >
       <path d="M8 5v14l11-7z" />
-    </svg>
-  )
-}
-
-function ShieldIcon() {
-  return (
-    <svg
-      className="h-8 w-8 text-[#F4D23C]"
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-      strokeWidth={1.5}
-    >
-      <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
     </svg>
   )
 }
@@ -484,89 +472,8 @@ export default function CommunityPage() {
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <div className="order-2 lg:order-1 relative max-w-md mx-auto lg:max-w-none">
-              {/* Athlete Dashboard UI */}
-              <div className="rounded-2xl border border-white/10 bg-zinc-900/80 overflow-hidden">
-                {/* Header */}
-                <div className="px-5 py-4 border-b border-white/10 flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#F4D23C] to-[#e5c535] flex items-center justify-center text-black font-bold text-sm">
-                      JD
-                    </div>
-                    <div>
-                      <p className="font-semibold text-white text-sm">James Davidson</p>
-                      <p className="text-xs text-white/50">Hybrid Performance Track</p>
-                    </div>
-                  </div>
-                  <span className="px-2 py-1 text-xs font-medium bg-[#F4D23C]/10 text-[#F4D23C] rounded-full">Week 8</span>
-                </div>
-                
-                {/* Stats Grid */}
-                <div className="p-5 grid grid-cols-3 gap-3">
-                  <div className="p-3 rounded-xl bg-white/[0.03] border border-white/5 text-center">
-                    <p className="text-xl font-bold text-[#F4D23C]">18:42</p>
-                    <p className="text-xs text-white/50 mt-1">5km PB</p>
-                  </div>
-                  <div className="p-3 rounded-xl bg-white/[0.03] border border-white/5 text-center">
-                    <p className="text-xl font-bold text-white">120kg</p>
-                    <p className="text-xs text-white/50 mt-1">Deadlift</p>
-                  </div>
-                  <div className="p-3 rounded-xl bg-white/[0.03] border border-white/5 text-center">
-                    <p className="text-xl font-bold text-white">87%</p>
-                    <p className="text-xs text-white/50 mt-1">Adherence</p>
-                  </div>
-                </div>
-
-                {/* Progress Section */}
-                <div className="px-5 pb-4">
-                  <p className="text-xs text-white/50 uppercase tracking-wide mb-3">This Week&apos;s Progress</p>
-                  <div className="space-y-3">
-                    <div>
-                      <div className="flex items-center justify-between mb-1">
-                        <span className="text-xs text-white/70">Running Volume</span>
-                        <span className="text-xs text-[#F4D23C]">24/28km</span>
-                      </div>
-                      <div className="h-2 rounded-full bg-white/10 overflow-hidden">
-                        <div className="h-full w-[86%] rounded-full bg-gradient-to-r from-[#F4D23C] to-[#e5c535]" />
-                      </div>
-                    </div>
-                    <div>
-                      <div className="flex items-center justify-between mb-1">
-                        <span className="text-xs text-white/70">Strength Sessions</span>
-                        <span className="text-xs text-[#F4D23C]">3/4</span>
-                      </div>
-                      <div className="h-2 rounded-full bg-white/10 overflow-hidden">
-                        <div className="h-full w-[75%] rounded-full bg-gradient-to-r from-[#F4D23C] to-[#e5c535]" />
-                      </div>
-                    </div>
-                    <div>
-                      <div className="flex items-center justify-between mb-1">
-                        <span className="text-xs text-white/70">Education Modules</span>
-                        <span className="text-xs text-[#F4D23C]">42/60</span>
-                      </div>
-                      <div className="h-2 rounded-full bg-white/10 overflow-hidden">
-                        <div className="h-full w-[70%] rounded-full bg-gradient-to-r from-[#F4D23C] to-[#e5c535]" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Recent Activity */}
-                <div className="px-5 pb-5">
-                  <p className="text-xs text-white/50 uppercase tracking-wide mb-3">Recent Activity</p>
-                  <div className="space-y-2">
-                    {[
-                      { activity: "Completed: Tempo Run 6km", time: "Today" },
-                      { activity: "PR: Back Squat 100kg", time: "Yesterday" },
-                      { activity: "Watched: Nutrition Module 3", time: "2 days ago" },
-                    ].map((item) => (
-                      <div key={item.activity} className="flex items-center justify-between py-2 border-b border-white/5 last:border-0">
-                        <span className="text-xs text-white/70">{item.activity}</span>
-                        <span className="text-xs text-white/40">{item.time}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
+              <HomepagePhoneVisual screen={getPhoneScreen("programme")} size="lg" />
+              <p className="mt-4 text-center text-xs text-white/40">Example screen with sample data</p>
             </div>
             <div className="order-1 lg:order-2">
               <p className="text-[#F4D23C] text-sm font-semibold uppercase tracking-widest mb-4">
@@ -701,73 +608,15 @@ export default function CommunityPage() {
       <section className="px-5 md:px-8 py-20 md:py-28 border-t border-white/5">
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-            <div className="order-2 lg:order-1 relative max-w-md mx-auto lg:max-w-none">
-              {/* Leaderboard UI */}
-              <div className="rounded-2xl border border-white/10 bg-zinc-900/80 overflow-hidden">
-                {/* Header */}
-                <div className="px-5 py-4 border-b border-white/10 flex items-center justify-between">
-                  <div>
-                    <h3 className="font-bold text-white text-sm">Community Leaderboard</h3>
-                    <p className="text-xs text-white/50">May Challenge: Most Workouts Completed</p>
-                  </div>
-                  <span className="px-2 py-1 text-xs font-medium bg-[#F4D23C]/10 text-[#F4D23C] rounded-full">Live</span>
-                </div>
-                
-                {/* Leaderboard List */}
-                <div className="p-4">
-                  {[
-                    { rank: 1, name: "Marcus T.", points: 2450, workouts: 28, badge: "gold" },
-                    { rank: 2, name: "Sarah K.", points: 2280, workouts: 26, badge: "silver" },
-                    { rank: 3, name: "James D.", points: 2150, workouts: 25, badge: "bronze" },
-                    { rank: 4, name: "Emily R.", points: 1980, workouts: 23, badge: null },
-                    { rank: 5, name: "Tom W.", points: 1850, workouts: 21, badge: null },
-                  ].map((member) => (
-                    <div 
-                      key={member.rank} 
-                      className={`flex items-center gap-4 p-3 rounded-xl mb-2 last:mb-0 ${
-                        member.rank === 1 ? 'bg-[#F4D23C]/10 border border-[#F4D23C]/20' : 'bg-white/[0.02]'
-                      }`}
-                    >
-                      {/* Rank */}
-                      <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${
-                        member.badge === 'gold' ? 'bg-[#F4D23C] text-black' :
-                        member.badge === 'silver' ? 'bg-gray-300 text-black' :
-                        member.badge === 'bronze' ? 'bg-amber-600 text-white' :
-                        'bg-white/10 text-white/50'
-                      }`}>
-                        {member.rank}
-                      </div>
-                      
-                      {/* Name & Workouts */}
-                      <div className="flex-1">
-                        <p className="font-semibold text-white text-sm">{member.name}</p>
-                        <p className="text-xs text-white/50">{member.workouts} workouts</p>
-                      </div>
-                      
-                      {/* Points */}
-                      <div className="text-right">
-                        <p className="font-bold text-[#F4D23C]">{member.points.toLocaleString()}</p>
-                        <p className="text-xs text-white/50">points</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Footer */}
-                <div className="px-5 py-4 border-t border-white/10 bg-white/[0.02]">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#F4D23C] to-[#e5c535] flex items-center justify-center text-black font-bold text-xs">
-                        You
-                      </div>
-                      <div>
-                        <p className="text-sm text-white/70">Your position: <span className="text-white font-semibold">#12</span></p>
-                        <p className="text-xs text-white/50">1,240 points - 14 workouts</p>
-                      </div>
-                    </div>
-                    <span className="text-xs text-[#F4D23C]">+180 this week</span>
-                  </div>
-                </div>
+            <div className="order-2 lg:order-1 relative w-full max-w-md mx-auto">
+              <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-white/10">
+                <Image
+                  src="/images/homepage/team/bobby-harrison-farmers-carry.png"
+                  alt="Hybrid365 athlete during a farmers carry"
+                  fill
+                  sizes="(max-width: 1024px) 90vw, 50vw"
+                  className="object-cover object-top"
+                />
               </div>
             </div>
             <div className="order-1 lg:order-2">
@@ -849,34 +698,6 @@ export default function CommunityPage() {
         </div>
       </section>
 
-      {/* 5km PB Guarantee */}
-      <section className="px-5 md:px-8 py-20 md:py-28 border-t border-white/5">
-        <div className="max-w-4xl mx-auto">
-          <div className="p-8 md:p-12 rounded-3xl border-2 border-[#F4D23C]/30 bg-gradient-to-b from-[#F4D23C]/5 to-transparent">
-            <div className="flex flex-col md:flex-row items-center gap-8">
-              <div className="shrink-0">
-                <div className="w-20 h-20 rounded-full bg-[#F4D23C]/10 border-2 border-[#F4D23C]/30 flex items-center justify-center">
-                  <ShieldIcon />
-                </div>
-              </div>
-              <div className="text-center md:text-left">
-                <p className="text-[#F4D23C] text-sm font-semibold uppercase tracking-widest mb-2">
-                  Money-Back Guarantee
-                </p>
-                <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold uppercase tracking-tight text-white">
-                  5km PB Guarantee
-                </h2>
-                <p className="mt-4 text-lg text-white/60 leading-relaxed max-w-2xl">
-                  Follow the plan for 16 weeks and if you don&apos;t hit a 5km personal best, 
-                  we&apos;ll refund you. No questions asked. That&apos;s how confident we are 
-                  in this system.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Pricing Section */}
       <section id="pricing" className="px-5 md:px-8 py-20 md:py-28 bg-zinc-950">
         <div className="max-w-3xl mx-auto">
@@ -916,7 +737,6 @@ export default function CommunityPage() {
                   "Community & Leaderboards",
                   "Monthly Challenges & Prizes",
                   "Goal-Specific Training Tracks",
-                  "5km PB Guarantee",
                 ].map((item) => (
                   <div key={item} className="flex items-center gap-2">
                     <CheckIcon />

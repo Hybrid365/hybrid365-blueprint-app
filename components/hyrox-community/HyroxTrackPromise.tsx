@@ -5,7 +5,7 @@ import {
   HyroxTrackHeading,
 } from "./hyroxTrackUi";
 
-/** Performance Promise only — no money-back claim until formal terms are approved. */
+/** Performance Promise only — no money-back claim. */
 export function HyroxTrackPromise() {
   return (
     <HyroxTrackSection id={HYROX_TRACK_PROMISE.id} variant="accent">
@@ -17,7 +17,6 @@ export function HyroxTrackPromise() {
         <p className="mt-5 text-base leading-relaxed text-white/60 sm:text-lg">
           {HYROX_TRACK_PROMISE.body}
         </p>
-        <p className="mt-4 text-sm text-white/40">{HYROX_TRACK_PROMISE.note}</p>
       </div>
     </HyroxTrackSection>
   );

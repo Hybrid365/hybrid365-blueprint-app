@@ -9,7 +9,6 @@ import {
   HyroxSection,
 } from "@/components/hyrox-team/HyroxTeamUi";
 import { HyroxPaymentOptionCards } from "@/components/hyrox-team/HyroxPaymentOptionCards";
-import { readHyroxStripeCheckoutLinks } from "@/components/hyrox-team/hyroxStripeCheckout";
 import {
   FOUNDING_PRICE_NOTE,
   HYROX_TEAM_EMAIL_LINKING_NOTE,
@@ -29,12 +28,10 @@ import {
   Zap,
 } from "lucide-react";
 
-/** Read Stripe links from runtime env (Vercel) rather than a stale static build. */
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Accepted | Hybrid365 Hyrox Team",
   description: "You have been accepted into the Hybrid365 Hyrox Team — secure your place and begin onboarding.",
+  robots: { index: false, follow: false },
 };
 
 const NEXT_STEPS = [
@@ -58,8 +55,6 @@ const INCLUDED = [
 ];
 
 export default function HyroxTeamAcceptedPage() {
-  const checkoutLinks = readHyroxStripeCheckoutLinks();
-
   return (
     <HyroxPageShell>
       <HyroxSection>
@@ -74,8 +69,8 @@ export default function HyroxTeamAcceptedPage() {
         </HyroxLead>
         <p className="mt-6 max-w-2xl text-sm leading-relaxed text-zinc-500">{HYROX_TEAM_EMAIL_LINKING_NOTE}</p>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-zinc-500">
-          Secure your place below. <span className="font-medium text-zinc-300">{MONTHLY_COMMITMENT_HEADLINE}</span> — each
-          athlete gets real coach time and project investment from day one, not a generic plan. Prefer full
+          Your options are below. Your coach will send your payment link.{" "}
+          <span className="font-medium text-zinc-300">{MONTHLY_COMMITMENT_HEADLINE}</span> — each athlete gets real coach time and project investment from day one, not a generic plan. Prefer full
           detail?{" "}
           <Link href="/hyrox-team/payment" className="font-semibold text-[#f4d23c] underline-offset-4 hover:underline">
             View all payment options →
@@ -89,7 +84,7 @@ export default function HyroxTeamAcceptedPage() {
       </HyroxSection>
 
       <div className="my-6 sm:my-8">
-        <HyroxPaymentOptionCards links={checkoutLinks} />
+        <HyroxPaymentOptionCards />
       </div>
 
       <HyroxSection clean>

@@ -81,7 +81,7 @@ export function HomepageJourney() {
             {RESULTS_BODY}
           </p>
           <p className="mt-4 text-base leading-relaxed text-white/50">
-            The work looks like this. The results look like 59:14.
+            The work looks like this. The results look like 56:20.
           </p>
 
           <HomepageCtaRow>

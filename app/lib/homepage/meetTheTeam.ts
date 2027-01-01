@@ -31,7 +31,7 @@ export const MEET_THE_TEAM_MEMBERS: MeetTeamMember[] = [
     photoSrc: FOUNDER_STORY_IMAGE.src,
     photoAlt: FOUNDER_STORY_IMAGE.alt,
     metrics: [
-      { label: "Pro HYROX", value: "59:14" },
+      { label: "Pro HYROX", value: "56:20" },
       { label: "5K", value: "16:00" },
     ],
     tag: "Founder",
