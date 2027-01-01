@@ -6,6 +6,7 @@
  * true, Kieran needs to confirm: price, cancelling terms, dates, founder times,
  * and that the app opens week 1 free for 7 days and can unlock the rest.
  * The page also promises: free daily ticks for all 75 days, the group link and
+ * plans with 3 runs and 2 lifts a week (2 and 2 for new runners), and
  * questions straight after sign-up, and a plan that is ready straight away.
  * The form still needs somewhere to save (joint review with the app team).
  */
@@ -36,7 +37,7 @@ export const H75_HOW = [
   {
     when: "Monday 1 February",
     title: "Start day 1",
-    body: "Open the app, do your first session and tick off your five.",
+    body: "Open the app, do your first session and tick off your day.",
   },
 ] as const;
 
@@ -57,43 +58,62 @@ export const H75_DAY = [
   },
   {
     when: "Evening",
-    title: "Tick off your basics",
-    body: "Protein, water, movement and sleep. It takes a few seconds.",
+    title: "Tick off your day",
+    body: "Training, food and water. It takes a few seconds.",
     src: `${H75_IMG}/app-basics.webp`,
     alt: "Hybrid365 app showing daily habits, with water and protein ticked off",
   },
 ] as const;
 
+/** Agreed by Kieran, 1 January 2027. The launch post and app brief use the same six. */
 export const H75_RULES = [
   {
-    title: "Train",
-    body: "Do today’s session, or take your planned rest. Both count.",
+    title: "Run",
+    when: "3 times a week",
+    body: "Any pace. Your plan sets the distance. New to running? Do 2 run-walks.",
     src: `${H75_IMG}/rule-train.webp`,
     alt: "Kieran Higgs running on a treadmill",
+    crop: "object-top",
   },
   {
-    title: "Eat to train",
-    body: "Have protein with every meal. No banned foods.",
-    src: `${H75_IMG}/rule-protein.webp`,
-    alt: "Kieran Higgs sitting in the gym",
+    title: "Lift heavy",
+    when: "2 times a week",
+    body: "Heavy for you. Last reps hard, form still good.",
+    src: `${H75_IMG}/kieran-strength.webp`,
+    alt: "Kieran Higgs lifting a dumbbell",
+    crop: "object-[60%_50%]",
   },
   {
-    title: "Drink water",
-    body: "Through the day, and more when you train.",
-    src: `${H75_IMG}/rule-water.webp`,
-    alt: "Kieran Higgs drinking from a bottle of water",
-  },
-  {
-    title: "Move",
-    body: "Ten minutes of walking or mobility.",
+    title: "Mobility",
+    when: "Once or twice a week",
+    body: "10 minutes or more. Rest days are ideal.",
     src: `${H75_IMG}/rule-move.webp`,
     alt: "Kieran Higgs walking on a running track",
+    crop: "object-top",
   },
   {
-    title: "Sleep",
-    body: "Protect it like a session.",
-    src: `${H75_IMG}/rule-sleep.webp`,
-    alt: "Kieran Higgs resting after training",
+    title: "Eat clean",
+    when: "Every day",
+    body: "Mostly whole foods, protein in every meal. Nothing is banned.",
+    src: `${H75_IMG}/rule-protein.webp`,
+    alt: "Kieran Higgs sitting in the gym",
+    crop: "object-center",
+  },
+  {
+    title: "Drink 3–4 litres",
+    when: "Every day",
+    body: "Spread it out. Smaller, or a rest day? 2–3 litres.",
+    src: `${H75_IMG}/rule-water.webp`,
+    alt: "Kieran Higgs drinking from a bottle of water",
+    crop: "object-center",
+  },
+  {
+    title: "Log it",
+    when: "Every day",
+    body: "Tick off your day in the app before bed.",
+    src: `${H75_IMG}/rule-log.webp`,
+    alt: "Hybrid365 app showing daily habits being ticked off",
+    crop: "object-top",
   },
 ] as const;
 
@@ -101,13 +121,13 @@ export const H75_RULES = [
 export const H75_QUESTIONS = [
   { q: "Where are you now?", options: ["Beginner", "Intermediate", "Advanced"], picked: 0 },
   { q: "What’s your goal?", options: ["Run faster", "Get stronger", "Get fitter all round"], picked: 2 },
-  { q: "How many days can you train?", options: ["3", "4", "5"], picked: 1 },
+  { q: "How many days can you train?", options: ["4", "5"], picked: 0 },
   { q: "What kit do you have?", options: ["Full gym", "Home gym", "Not much", "Outdoors"], picked: 1 },
 ] as const;
 
 /** Depends on Kieran keeping the daily ticks free after day 7. */
 export const H75_FREE = [
-  "The five rules and your daily ticks",
+  "The six rules and your daily ticks",
   "The Telegram group chat",
   "A Saturday Test every week",
   "Your day count, up to 60 and beyond",
@@ -116,7 +136,7 @@ export const H75_FREE = [
 export const H75_FAQ = [
   {
     q: "Is it really free?",
-    a: "Yes. Joining, the five rules, your daily ticks, the group chat and the Saturday Tests are free for all 75 days. Your personal programme is free for the first 7 days. If you want to keep it after that, it’s £39.99 a month.",
+    a: "Yes. Joining, the six rules, your daily ticks, the group chat and the Saturday Tests are free for all 75 days. Your personal programme is free for the first 7 days. If you want to keep it after that, it’s £39.99 a month.",
   },
   {
     q: "What happens after 7 days?",
@@ -128,7 +148,7 @@ export const H75_FAQ = [
   },
   {
     q: "Can I finish the challenge without paying?",
-    a: "Yes. Do your own training, tick off your five each day and check in with the group.",
+    a: "Yes. Do your own training, stick to the six rules, tick off each day and check in with the group.",
   },
   {
     q: "What if I miss a few days?",
@@ -136,15 +156,19 @@ export const H75_FAQ = [
   },
   {
     q: "Is my programme really personal?",
-    a: "Yes. It’s built by the Hybrid365 app from your answers: your level, your goal, your days and your kit. Someone with a full gym and five days won’t get the same plan as someone training at home three days a week.",
+    a: "Yes. It’s built by the Hybrid365 app from your answers: your level, your goal, your days and your kit. Someone with a full gym and five days won’t get the same plan as someone training at home four days a week.",
   },
   {
     q: "What makes a day count?",
-    a: "Train, plus any three of the other four rules. A planned rest day counts as training. So does resting because you’re ill or hurt.",
+    a: "Do what’s on your plan that day, eat clean, drink your water and log it. A planned rest day counts. So does resting because you’re ill or hurt.",
   },
   {
     q: "I’ve never run before. Can I do it?",
-    a: "Yes, if you’re well enough to exercise. Choose Beginner and three days, and walk whenever you need to.",
+    a: "Yes, if you’re well enough to exercise. Choose Beginner and you do 2 run-walks a week instead of 3 runs. Walk whenever you need to.",
+  },
+  {
+    q: "Do I have to drink 4 litres?",
+    a: "No. 3 to 4 litres suits most people on training days. If you’re smaller, or it’s a rest day, aim for 2 to 3. Spread it through the day and never force down a lot at once. If you have a heart or kidney condition, or you’ve been told to limit fluids, follow your doctor’s advice instead. Your day still counts.",
   },
   {
     q: "What if something hurts?",
@@ -152,7 +176,7 @@ export const H75_FAQ = [
   },
   {
     q: "Should I check with a doctor first?",
-    a: "Yes, if you have a heart condition, chest pain, dizziness or an injury, if you’re pregnant or recently gave birth, or if you’ve been told to limit exercise.",
+    a: "Yes, if you have a heart or kidney condition, chest pain, dizziness or an injury, if you’re pregnant or recently gave birth, or if you’ve been told to limit exercise.",
   },
   {
     q: "Will I lose weight?",

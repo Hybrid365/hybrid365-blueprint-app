@@ -20,9 +20,9 @@ import {
   HYBRID75_SIGNUPS_OPEN,
 } from "@/components/hybrid75-2027/hybrid75Copy";
 
-const title = "75 Hybrid Hard: five rules, 75 days and a programme built for you | Hybrid365";
+const title = "75 Hybrid Hard: six rules, 75 days and a programme built for you | Hybrid365";
 const description =
-  "Join free. Get a training programme built for your level, goal and kit, follow five daily rules and do it with a group. Starts Monday 1 February 2027.";
+  "Join free. Get a training programme built for your level, goal and kit, follow six simple rules and do it with a group. Starts Monday 1 February 2027.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -59,12 +59,12 @@ export default function Hybrid75Page() {
             <div>
               <HomepageEyebrow>{H75_NAME} · Starts 1 February</HomepageEyebrow>
               <h1 className="font-black uppercase leading-[0.86] tracking-[-0.05em] text-[clamp(2.4rem,13vw,5.5rem)] md:text-[clamp(2.9rem,6.6vw,5.5rem)]">
-                Five rules.
+                Six rules.
                 <span className="block text-[#f4d23c]">75 days.</span>
               </h1>
               <p className="mt-6 max-w-[30rem] text-base leading-relaxed text-white/75 sm:text-lg">
                 Get your own training programme, built for your fitness, your goal and the kit you
-                have. Tick off five simple rules each day, with a group doing it alongside you.
+                have. Follow six simple rules, with a group doing it alongside you.
               </p>
               <JoinButton className="mt-7 w-full sm:w-auto" />
               <p className="mt-4 max-w-[30rem] text-sm leading-relaxed text-white/70">
@@ -95,33 +95,36 @@ export default function Hybrid75Page() {
         </section>
 
         <HomepageSection id="rules" variant="accent" className={`${section} overflow-hidden`}>
-          <HomepageHeading className={h2}>The five rules</HomepageHeading>
-          <p className={`mt-4 max-w-xl ${body}`}>Same five, every day. Tick them off in the app.</p>
+          <HomepageHeading className={h2}>The six rules</HomepageHeading>
+          <p className={`mt-4 max-w-xl ${body}`}>Three for your week, three for every day. Your programme puts the runs and lifts on the right days.</p>
           <ol
             tabIndex={0}
-            aria-label="The five rules"
-            className="-mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:grid lg:grid-cols-5 lg:px-0"
+            aria-label="The six rules"
+            className="-mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:grid lg:grid-cols-3 lg:px-0"
           >
             {H75_RULES.map((rule, i) => (
               <li
                 key={rule.title}
-                className="relative flex aspect-[4/5] w-[68vw] max-w-[290px] shrink-0 snap-start flex-col justify-end overflow-hidden rounded-md p-5 lg:aspect-[3/5] lg:w-auto lg:max-w-none"
+                className="relative flex aspect-[4/5] w-[68vw] max-w-[290px] shrink-0 snap-start flex-col justify-end overflow-hidden rounded-md p-5 lg:aspect-[6/5] lg:w-auto lg:max-w-none"
               >
                 <Image
                   src={rule.src}
                   alt={rule.alt}
                   fill
-                  sizes="(min-width: 1024px) 230px, 68vw"
-                  className="object-cover brightness-110"
+                  sizes="(min-width: 1024px) 400px, 68vw"
+                  className={`object-cover brightness-110 ${rule.crop}`}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/60 via-35% to-transparent to-70%" />
-                <span className="absolute left-5 top-4 text-4xl font-black leading-none text-[#f4d23c]">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/75 via-40% to-transparent to-75%" />
+                <span className="absolute left-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-[#f4d23c] text-lg font-black leading-none text-[#050505]">
                   {i + 1}
                 </span>
                 <h3 className="relative text-2xl font-black uppercase leading-none tracking-[-0.03em]">
                   {rule.title}
                 </h3>
-                <p className="relative mt-2.5 text-[15px] leading-snug text-white/85 lg:min-h-[5.2rem]">{rule.body}</p>
+                <p className="relative mt-2 font-bold text-[#f4d23c]">{rule.when}</p>
+                <p className="relative mt-1.5 min-h-[3.9rem] text-[15px] leading-snug text-white/85 lg:min-h-[2.6rem]">
+                  {rule.body}
+                </p>
               </li>
             ))}
           </ol>
