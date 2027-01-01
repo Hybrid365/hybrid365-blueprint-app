@@ -5,30 +5,38 @@
  * page returns 404 on the live site and the form can't be used. Before it turns
  * true, Kieran needs to confirm: price, cancelling terms, dates, founder times,
  * and that the app opens week 1 free for 7 days and can unlock the rest.
+ * The page also promises: free daily ticks for all 75 days, the group link and
+ * questions straight after sign-up, and a plan that is ready straight away.
  * The form still needs somewhere to save (joint review with the app team).
  */
 export const HYBRID75_SIGNUPS_OPEN: boolean = false;
 
 export const H75_IMG = "/images/hybrid75-2027";
-export const H75_CTA = "Start my 7 free days";
+/** Matches the launch post cover. */
+export const H75_NAME = "75 Hybrid Hard";
+export const H75_CTA = "Join free";
 export const H75_JOIN = "#join";
 
 export const H75_HOW = [
   {
-    when: "Before day 1",
-    title: "Tell us how you train",
-    body: "Give us your days, your kit and your level. Your 12-week plan is built from your answers.",
+    when: "About 30 seconds",
+    title: "Join free",
+    body: "Your first name and email. No card.",
   },
   {
-    when: "Days 1 to 7",
-    tag: "Free",
-    title: "Use the app",
-    body: "Week 1 of your plan is open. Log your sessions, tick off your basics each day and do your first Saturday Test.",
+    when: "About 2 minutes",
+    title: "Answer a few questions",
+    body: "Your fitness now, your goal, your days and your kit. We use your answers to build your programme.",
   },
   {
-    when: "Day 8 onwards",
-    title: "Decide",
-    body: "Unlock the rest of your plan for £39.99 a month. Or stay in the group for free, follow the rules and do the Saturday Tests with your own training.",
+    when: "Straight after",
+    title: "Get in the group chat",
+    body: "Say hello on Telegram and tell us the one thing you want from the 75 days.",
+  },
+  {
+    when: "Monday 1 February",
+    title: "Start day 1",
+    body: "Open the app, do your first session and tick off your five.",
   },
 ] as const;
 
@@ -57,49 +65,82 @@ export const H75_DAY = [
 ] as const;
 
 export const H75_RULES = [
-  { title: "Do your sessions", body: "Three to five a week. You choose how many." },
-  { title: "Take your rest", body: "At least one full day a week. It counts." },
   {
-    title: "Hit three of four basics each day",
-    body: "Protein with every meal. Regular drinks. 10 minutes of walking or mobility. A good night’s sleep.",
+    title: "Train",
+    body: "Do today’s session, or take your planned rest. Both count.",
+    src: `${H75_IMG}/rule-train.webp`,
+    alt: "Kieran Higgs running on a treadmill",
   },
-  { title: "Do the Saturday Test", body: "One short workout, scaled to you." },
-  { title: "Check in on Sunday", body: "Tell the group your days done and how the week went." },
+  {
+    title: "Eat to train",
+    body: "Have protein with every meal. No banned foods.",
+    src: `${H75_IMG}/rule-protein.webp`,
+    alt: "Kieran Higgs sitting in the gym",
+  },
+  {
+    title: "Drink water",
+    body: "Through the day, and more when you train.",
+    src: `${H75_IMG}/rule-water.webp`,
+    alt: "Kieran Higgs drinking from a bottle of water",
+  },
+  {
+    title: "Move",
+    body: "Ten minutes of walking or mobility.",
+    src: `${H75_IMG}/rule-move.webp`,
+    alt: "Kieran Higgs walking on a running track",
+  },
+  {
+    title: "Sleep",
+    body: "Protect it like a session.",
+    src: `${H75_IMG}/rule-sleep.webp`,
+    alt: "Kieran Higgs resting after training",
+  },
 ] as const;
 
-export const H75_LEVELS = [
-  { days: "3", body: "You’re new to this, or coming back after time off." },
-  { days: "4", body: "You train most weeks." },
-  { days: "5", body: "You already run and lift, and recover well." },
+/** Same questions the app's plan builder already uses. */
+export const H75_QUESTIONS = [
+  { q: "Where are you now?", options: ["Beginner", "Intermediate", "Advanced"], picked: 0 },
+  { q: "What’s your goal?", options: ["Run faster", "Get stronger", "Get fitter all round"], picked: 2 },
+  { q: "How many days can you train?", options: ["3", "4", "5"], picked: 1 },
+  { q: "What kit do you have?", options: ["Full gym", "Home gym", "Not much", "Outdoors"], picked: 1 },
 ] as const;
 
-export const H75_TABLE = [
-  { item: "Week 1 of your plan", free: "Yes", paid: "Yes" },
-  { item: "Weeks 2 to 12", free: "No", paid: "Yes, opening in stages" },
-  { item: "Session logging", free: "First 7 days", paid: "Yes" },
-  { item: "Telegram group, rules and Saturday Tests", free: "Yes", paid: "Yes" },
+/** Depends on Kieran keeping the daily ticks free after day 7. */
+export const H75_FREE = [
+  "The five rules and your daily ticks",
+  "The Telegram group chat",
+  "A Saturday Test every week",
+  "Your day count, up to 60 and beyond",
 ] as const;
 
 export const H75_FAQ = [
   {
-    q: "What’s free and what isn’t?",
-    a: "The app and week 1 of your plan are free for 7 days. The Telegram group and the Saturday Tests are free for all 75. The rest of your plan is £39.99 a month.",
+    q: "Is it really free?",
+    a: "Yes. Joining, the five rules, your daily ticks, the group chat and the Saturday Tests are free for all 75 days. Your personal programme is free for the first 7 days. If you want to keep it after that, it’s £39.99 a month.",
   },
   {
     q: "What happens after 7 days?",
-    a: "Your plan locks unless you choose to unlock it. Nothing is charged automatically, because we don’t ask for a card.",
+    a: "You choose. Keep your programme for £39.99 a month, or carry on with the challenge for free using your own training. We never take a card when you join, so nothing is charged automatically.",
   },
   {
-    q: "If I unlock it, do I get all 12 weeks at once?",
+    q: "If I keep my programme, do I get all 12 weeks at once?",
     a: "No. The weeks open in stages over about two months. You can cancel.",
   },
   {
     q: "Can I finish the challenge without paying?",
-    a: "Yes. Follow the rules, do your own training and check in with the group.",
+    a: "Yes. Do your own training, tick off your five each day and check in with the group.",
   },
   {
     q: "What if I miss a few days?",
-    a: "Carry on with the next session. You need 60 days out of 75 to finish.",
+    a: "Carry on with the next one. You need 60 days out of 75 to finish, and you never go back to day one.",
+  },
+  {
+    q: "Is my programme really personal?",
+    a: "Yes. It’s built by the Hybrid365 app from your answers: your level, your goal, your days and your kit. Someone with a full gym and five days won’t get the same plan as someone training at home three days a week.",
+  },
+  {
+    q: "What makes a day count?",
+    a: "Train, plus any three of the other four rules. A planned rest day counts as training. So does resting because you’re ill or hurt.",
   },
   {
     q: "I’ve never run before. Can I do it?",

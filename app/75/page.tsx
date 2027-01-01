@@ -11,17 +11,18 @@ import { JoinButton, PhoneShot, SeventyFiveGrid } from "@/components/hybrid75-20
 import {
   H75_DAY,
   H75_FAQ,
+  H75_FREE,
   H75_HOW,
   H75_IMG,
-  H75_LEVELS,
+  H75_NAME,
+  H75_QUESTIONS,
   H75_RULES,
-  H75_TABLE,
   HYBRID75_SIGNUPS_OPEN,
 } from "@/components/hybrid75-2027/hybrid75Copy";
 
-const title = "Hybrid 75: 75-day run and lift challenge, first 7 days free | Hybrid365";
+const title = "75 Hybrid Hard: five rules, 75 days and a programme built for you | Hybrid365";
 const description =
-  "Get a 12-week plan built around you and use the app free for 7 days. Rest days count and there are no restarts. Starts Monday 1 February 2027.";
+  "Join free. Get a training programme built for your level, goal and kit, follow five daily rules and do it with a group. Starts Monday 1 February 2027.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -56,18 +57,19 @@ export default function Hybrid75Page() {
         <section className="relative overflow-hidden px-4 pb-14 pt-9 sm:px-6 sm:pb-20 md:pt-14 lg:px-8">
           <div className="mx-auto grid max-w-[1200px] items-center gap-10 md:grid-cols-[1.05fr_0.95fr]">
             <div>
-              <HomepageEyebrow>First 7 days free · Starts 1 February</HomepageEyebrow>
+              <HomepageEyebrow>{H75_NAME} · Starts 1 February</HomepageEyebrow>
               <h1 className="font-black uppercase leading-[0.86] tracking-[-0.05em] text-[clamp(2.4rem,13vw,5.5rem)] md:text-[clamp(2.9rem,6.6vw,5.5rem)]">
-                75 days.
-                <span className="block text-[#f4d23c]">No restarts.</span>
+                Five rules.
+                <span className="block text-[#f4d23c]">75 days.</span>
               </h1>
               <p className="mt-6 max-w-[30rem] text-base leading-relaxed text-white/75 sm:text-lg">
-                Get a 12-week plan built around you, and use the app free for 7 days. Train, tick off
-                your basics and check in with the group. Then decide if you want to unlock the rest.
+                Get your own training programme, built for your fitness, your goal and the kit you
+                have. Tick off five simple rules each day, with a group doing it alongside you.
               </p>
               <JoinButton className="mt-7 w-full sm:w-auto" />
-              <p className="mt-4 text-sm text-white/60">
-                No card needed · Over-18s · £39.99 a month to unlock the rest
+              <p className="mt-4 max-w-[30rem] text-sm leading-relaxed text-white/70">
+                <strong className="text-white">No card. Nothing to pay to finish the challenge.</strong>{" "}
+                Your programme is free for 7 days, then £39.99 a month if you want to keep it.
               </p>
             </div>
             <div className="relative mx-auto w-full max-w-[480px]">
@@ -92,41 +94,103 @@ export default function Hybrid75Page() {
           </div>
         </section>
 
-        <HomepageSection variant="accent" className={section}>
-          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <HomepageSection id="rules" variant="accent" className={`${section} overflow-hidden`}>
+          <HomepageHeading className={h2}>The five rules</HomepageHeading>
+          <p className={`mt-4 max-w-xl ${body}`}>Same five, every day. Tick them off in the app.</p>
+          <ol
+            tabIndex={0}
+            aria-label="The five rules"
+            className="-mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:grid lg:grid-cols-5 lg:px-0"
+          >
+            {H75_RULES.map((rule, i) => (
+              <li
+                key={rule.title}
+                className="relative flex aspect-[4/5] w-[68vw] max-w-[290px] shrink-0 snap-start flex-col justify-end overflow-hidden rounded-md p-5 lg:aspect-[3/5] lg:w-auto lg:max-w-none"
+              >
+                <Image
+                  src={rule.src}
+                  alt={rule.alt}
+                  fill
+                  sizes="(min-width: 1024px) 230px, 68vw"
+                  className="object-cover brightness-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/60 via-35% to-transparent to-70%" />
+                <span className="absolute left-5 top-4 text-4xl font-black leading-none text-[#f4d23c]">
+                  {i + 1}
+                </span>
+                <h3 className="relative text-2xl font-black uppercase leading-none tracking-[-0.03em]">
+                  {rule.title}
+                </h3>
+                <p className="relative mt-2.5 text-[15px] leading-snug text-white/85 lg:min-h-[5.2rem]">{rule.body}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-14 grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
             <div>
-              <HomepageHeading className={h2}>Built to be finished</HomepageHeading>
-              <div className={`mt-5 max-w-xl space-y-4 ${body}`}>
-                <p>
-                  Most challenges send you back to day one when you slip. That teaches you to quit in
-                  week three.
-                </p>
-                <p className="font-semibold text-white">
-                  Hybrid 75 asks for 60 good days out of 75. Rest days count. If you miss a session, do
-                  the next one.
-                </p>
-                <p>
-                  You’ll finish with something better than a streak: a test result you can compare with
-                  week one.
-                </p>
-              </div>
+              <h3 className="text-3xl font-black uppercase leading-none tracking-[-0.04em] sm:text-4xl">
+                60 days out of 75.
+                <span className="block text-[#f4d23c]">No restarts.</span>
+              </h3>
+              <p className={`mt-4 max-w-xl ${body}`}>
+                Most challenges send you back to day one when you slip. Here, you miss a day and do the
+                next one.
+              </p>
             </div>
             <SeventyFiveGrid />
           </div>
         </HomepageSection>
 
-        <HomepageSection id="how-it-works" variant="dark" className={section}>
-          <HomepageHeading className={h2}>Try it properly for 7 days</HomepageHeading>
-          <ol className="mt-10 grid gap-px overflow-hidden rounded-md border border-white/[0.1] bg-white/[0.1] md:grid-cols-3">
+        <HomepageSection id="your-programme" variant="dark" className={section}>
+          <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+            <div>
+              <HomepageHeading className={h2}>
+                Same rules for everyone.
+                <span className="block text-[#f4d23c]">A programme just for you.</span>
+              </HomepageHeading>
+              <p className={`mt-5 max-w-xl ${body}`}>
+                You don’t get a copy of my training, or the same plan as everyone else. Tell us where
+                you’re starting from and you get 12 weeks built for you, so you can keep going and
+                build on each week.
+              </p>
+              <dl className="mt-8 space-y-5" aria-label="Example answers">
+                {H75_QUESTIONS.map((item) => (
+                  <div key={item.q}>
+                    <dt className="font-bold">{item.q}</dt>
+                    <dd className="mt-2 flex flex-wrap gap-2">
+                      {item.options.map((option, i) => (
+                        <span
+                          key={option}
+                          className={
+                            i === item.picked
+                              ? "rounded-md bg-[#f4d23c] px-3.5 py-2 text-sm font-bold text-[#050505]"
+                              : "rounded-md border border-white/20 px-3.5 py-2 text-sm text-white/65"
+                          }
+                        >
+                          {option}
+                        </span>
+                      ))}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <p className={`mt-6 max-w-xl ${body}`}>
+                You can also tell us about an injury or anything you need to work around.
+              </p>
+            </div>
+            <div className="mx-auto w-full max-w-[300px]">
+              <PhoneShot src={H75_DAY[0].src} alt={H75_DAY[0].alt} />
+              <p className="mt-4 text-center text-sm text-white/60">An example week in the app</p>
+            </div>
+          </div>
+        </HomepageSection>
+
+        <HomepageSection id="how-it-works" className={section}>
+          <HomepageHeading className={h2}>From here to day 1</HomepageHeading>
+          <ol className="mt-10 grid gap-px overflow-hidden rounded-md border border-white/[0.1] bg-white/[0.1] sm:grid-cols-2 lg:grid-cols-4">
             {H75_HOW.map((step) => (
               <li key={step.when} className="bg-[#080808] p-6 sm:p-8">
-                <p className="flex items-center gap-3 text-sm font-bold text-[#f4d23c]">
+                <p className="text-sm font-bold text-[#f4d23c]">
                   {step.when}
-                  {"tag" in step ? (
-                    <span className="rounded-full bg-[#f4d23c] px-2.5 py-0.5 text-xs font-black text-[#050505]">
-                      {step.tag}
-                    </span>
-                  ) : null}
                 </p>
                 <h3 className="mt-3 text-2xl font-black uppercase leading-none tracking-[-0.03em]">
                   {step.title}
@@ -135,9 +199,10 @@ export default function Hybrid75Page() {
               </li>
             ))}
           </ol>
+          <JoinButton className="mt-8 w-full sm:w-auto" />
         </HomepageSection>
 
-        <HomepageSection id="a-day" className={`${section} overflow-hidden`}>
+        <HomepageSection id="a-day" variant="dark" className={`${section} overflow-hidden`}>
           <HomepageHeading className={h2}>Small things, every day</HomepageHeading>
           <ol
             tabIndex={0}
@@ -160,92 +225,44 @@ export default function Hybrid75Page() {
           </p>
         </HomepageSection>
 
-        <HomepageSection id="rules" variant="dark" className={section}>
-          <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-            <div>
-              <HomepageHeading className={h2}>
-                Five rules.
-                <span className="block text-[#f4d23c]">That’s it.</span>
-              </HomepageHeading>
-              <div className="relative mt-8 hidden aspect-[2/1] overflow-hidden rounded-md lg:block">
-                <Image
-                  src={`${H75_IMG}/kieran-strength.webp`}
-                  alt="Kieran Higgs lifting a dumbbell in the gym"
-                  fill
-                  sizes="460px"
-                  className="object-cover"
-                />
+        <HomepageSection id="free" className={section}>
+          <HomepageHeading className={h2}>What’s free</HomepageHeading>
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
+            <div className="rounded-md bg-[#f4d23c] p-6 text-[#050505] sm:p-8">
+              <h3 className="text-2xl font-black uppercase leading-none tracking-[-0.03em] sm:text-3xl">
+                The challenge
+              </h3>
+              <p className="mt-2 font-bold">Free for all 75 days</p>
+              <ul className="mt-5 space-y-2.5">
+                {H75_FREE.map((item) => (
+                  <li key={item} className="grid grid-cols-[1.5rem_1fr]">
+                    <span aria-hidden className="font-black">✓</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-md border border-white/20 bg-[#080808] p-6 sm:p-8">
+              <h3 className="text-2xl font-black uppercase leading-none tracking-[-0.03em] sm:text-3xl">
+                Your programme
+              </h3>
+              <p className="mt-2 font-bold text-[#f4d23c]">Free for your first 7 days</p>
+              <div className={`mt-5 space-y-3 ${body}`}>
+                <p>Week 1 is open, with every session ready to log.</p>
+                <p>
+                  Like it? Keep your programme for £39.99 a month. Weeks open in stages, and you can
+                  cancel.
+                </p>
+                <p>
+                  Don’t want to? Do nothing. You won’t be charged, and you can still finish the
+                  challenge with your own training.
+                </p>
               </div>
             </div>
-            <ol className="divide-y divide-white/[0.1] border-y border-white/[0.1]">
-              {H75_RULES.map((rule, i) => (
-                <li key={rule.title} className="grid grid-cols-[2.75rem_1fr] py-5 sm:grid-cols-[4rem_1fr]">
-                  <span className="text-3xl font-black leading-none tabular-nums text-[#f4d23c] sm:text-4xl">
-                    {i + 1}
-                  </span>
-                  <div>
-                    <h3 className="text-lg font-black leading-tight tracking-[-0.02em] sm:text-xl">
-                      {rule.title}
-                    </h3>
-                    <p className={`mt-1.5 ${body}`}>{rule.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
           </div>
         </HomepageSection>
 
-        <HomepageSection id="who" className={section}>
-          <HomepageHeading className={h2}>Start where you are</HomepageHeading>
-          <ul className="mt-10 grid gap-px overflow-hidden rounded-md border border-white/[0.1] bg-white/[0.1] md:grid-cols-3">
-            {H75_LEVELS.map((level) => (
-              <li key={level.days} className="flex items-center gap-5 bg-[#080808] p-6 md:block md:p-8">
-                <p className="shrink-0 text-[#f4d23c]">
-                  <span className="block text-6xl font-black leading-none tracking-[-0.05em]">
-                    {level.days}
-                  </span>
-                  <span className="text-sm font-bold">days</span>
-                </p>
-                <p className={`md:mt-5 ${body}`}>{level.body}</p>
-              </li>
-            ))}
-          </ul>
-          <p className={`mt-6 max-w-2xl ${body}`}>
-            Not sure? Pick fewer days. Finishing matters more than starting big. Tell us what kit you
-            have and anything you need to work around.
-          </p>
-        </HomepageSection>
-
-        <HomepageSection id="what-you-get" variant="dark" className={section}>
-          <HomepageHeading className={h2}>Free, and what you can unlock</HomepageHeading>
-          <div className="mt-10 overflow-hidden rounded-md border border-white/[0.12]">
-            <table className="w-full table-fixed border-collapse text-left text-sm sm:text-base">
-              <thead>
-                <tr className="bg-[#0c0c0c]">
-                  <th className="w-[44%] p-4 sm:p-5">
-                    <span className="sr-only">What you get</span>
-                  </th>
-                  <th scope="col" className="p-4 font-black sm:p-5">Free</th>
-                  <th scope="col" className="bg-[#f4d23c] p-4 font-black text-[#050505] sm:p-5">
-                    Unlocked
-                    <span className="block text-xs font-bold sm:text-sm">£39.99 a month</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {H75_TABLE.map((row) => (
-                  <tr key={row.item} className="border-t border-white/[0.1] align-top">
-                    <th scope="row" className="p-4 font-semibold sm:p-5">{row.item}</th>
-                    <td className="p-4 text-white/70 sm:p-5">{row.free}</td>
-                    <td className="bg-[#f4d23c]/[0.07] p-4 sm:p-5">{row.paid}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </HomepageSection>
-
-        <HomepageSection id="kieran" className={section}>
+        <HomepageSection id="kieran" variant="dark" className={section}>
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
             <div className="relative aspect-[10/9] overflow-hidden rounded-md">
               <Image
@@ -285,21 +302,15 @@ export default function Hybrid75Page() {
         <HomepageSection id="join" variant="accent" className={section}>
           <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
             <div>
-              <HomepageHeading className={h2}>Join Hybrid 75</HomepageHeading>
-              <ol className={`mt-8 space-y-6 ${body}`}>
-                {[
-                  ["Tell us how you train.", "Do it by Saturday 30 January so your plan is ready for day 1."],
-                  ["Join the group and say hello.", ""],
-                  ["Open your plan on Monday 1 February.", "Your 7 free days start then."],
-                ].map(([lead, rest], i) => (
-                  <li key={lead} className="grid grid-cols-[2.25rem_1fr]">
-                    <span className="text-xl font-black leading-tight text-[#f4d23c]">{i + 1}</span>
-                    <span>
-                      <strong className="text-white">{lead}</strong> {rest}
-                    </span>
-                  </li>
-                ))}
-              </ol>
+              <HomepageHeading className={h2}>Join {H75_NAME}</HomepageHeading>
+              <p className={`mt-5 max-w-md ${body}`}>
+                It takes about 30 seconds. Your questions and the group chat link come up on the next
+                screen.
+              </p>
+              <p className={`mt-4 max-w-md ${body}`}>
+                Join by Saturday 30 January to start with everyone on day 1. You can still join until
+                Sunday 7 February.
+              </p>
             </div>
             <Hybrid75Form />
           </div>
