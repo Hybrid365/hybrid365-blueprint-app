@@ -1,7 +1,8 @@
 import Image from "next/image"
 import type { Metadata } from "next"
-import { getWhopJoinUrl } from "@/app/lib/hybrid365PublicLinks"
+import { TRACK_SALES_OPEN, getTrackJoinHref, trackJoinLabel } from "@/app/lib/trackWaitlist"
 import { getPhoneScreen } from "@/app/lib/homepage/phoneScreens"
+import { AttributedLink } from "@/components/start/AttributedLink"
 import { HomepagePhoneVisual } from "@/components/homepage/HomepagePhoneVisual"
 
 export const metadata: Metadata = {
@@ -37,7 +38,8 @@ function PlayIcon() {
 }
 
 export default function CommunityPage() {
-  const whopJoinUrl = getWhopJoinUrl()
+  const joinUrl = getTrackJoinHref()
+  const joinLinkProps = TRACK_SALES_OPEN ? { target: "_blank", rel: "noopener noreferrer" } : {}
 
   return (
     <main className="min-h-screen bg-black text-white">
@@ -102,7 +104,7 @@ export default function CommunityPage() {
                     href="#pricing"
                     className="inline-flex items-center justify-center px-8 py-4 text-base font-bold uppercase tracking-wide bg-[#F4D23C] text-black rounded-full hover:bg-[#e5c535] transition-colors"
                   >
-                    Join The Community
+                    {trackJoinLabel("Join The Community")}
                   </a>
                   <a
                     href="#what-you-get"
@@ -160,7 +162,7 @@ export default function CommunityPage() {
             href="#pricing"
             className="mt-8 inline-flex items-center justify-center rounded-full bg-[#F4D23C] px-8 py-4 text-sm font-bold uppercase tracking-wide text-black transition hover:bg-[#e5c535]"
           >
-            Join the Full Hybrid365 Team
+            {trackJoinLabel("Join the Full Hybrid365 Team")}
           </a>
         </div>
       </section>
@@ -745,17 +747,18 @@ export default function CommunityPage() {
                 ))}
               </div>
 
-              <a
-                href={whopJoinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <AttributedLink
+                href={joinUrl}
+                {...joinLinkProps}
                 className="mt-10 w-full sm:w-auto inline-flex items-center justify-center px-12 py-5 text-lg font-bold uppercase tracking-wide bg-[#F4D23C] text-black rounded-full hover:bg-[#e5c535] transition-colors"
               >
-                Join Hybrid365 Community
-              </a>
+                {trackJoinLabel("Join Hybrid365 Community")}
+              </AttributedLink>
 
               <p className="mt-6 text-sm text-white/40">
-                By joining, you agree to our terms and conditions.
+                {TRACK_SALES_OPEN
+                  ? "By joining, you agree to our terms and conditions."
+                  : "Nothing to pay today. We'll message you when places open."}
               </p>
             </div>
           </div>
@@ -772,16 +775,15 @@ export default function CommunityPage() {
             </h2>
             <p className="mt-6 text-lg md:text-xl text-white/70 leading-relaxed max-w-2xl mx-auto">
               Join the community of athletes who refuse average. Get your full 16-week personalised 
-              programme, member dashboard, weekly check-ins and team accountability — start today.
+              programme, member dashboard, weekly check-ins and team accountability.
             </p>
-            <a
-              href={whopJoinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <AttributedLink
+              href={joinUrl}
+              {...joinLinkProps}
               className="mt-10 inline-flex items-center justify-center px-12 py-5 text-lg font-bold uppercase tracking-wide bg-[#F4D23C] text-black rounded-full hover:bg-[#e5c535] transition-colors"
             >
-              Start Your Journey Today
-            </a>
+              {trackJoinLabel("Start Your Journey Today")}
+            </AttributedLink>
           </div>
         </div>
       </section>
